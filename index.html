@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduGuía · Asistente Normativo Estudiantil</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra lateral de navegación y contexto -->
+    <aside class="sidebar" aria-label="Panel de navegación y opciones">
+      <div class="brand">
+        <span class="brand-badge">RAG · v1.0</span>
+        <h1>EduGuía Estudiantil</h1>
+        <p>Orientación académica y normativa basada en documentos oficiales.</p>
+      </div>
+
+      <section class="panel-group">
+        <h2>Modo de consulta</h2>
+        <div class="mode-switch" role="group" aria-label="Modo de interacción">
+          <button type="button" class="mode-btn active" data-mode="consulta">
+            📘 Consulta directa
+          </button>
+          <button type="button" class="mode-btn" data-mode="caso">
+            ⚖️ Análisis de caso
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-group">
+        <h2>Categoría temática</h2>
+        <div class="category-list" id="categoryList">
+          <button type="button" class="cat-btn active" data-cat="todas">Todas las áreas</button>
+          <button type="button" class="cat-btn" data-cat="evaluacion">Evaluación y notas</button>
+          <button type="button" class="cat-btn" data-cat="tramites">Matrícula y trámites</button>
+          <button type="button" class="cat-btn" data-cat="integridad">Ética e integridad</button>
+          <button type="button" class="cat-btn" data-cat="bienestar">Becas y bienestar</button>
+        </div>
+      </section>
+
+      <section class="panel-group transparency-box">
+        <h2>Transparencia y límites</h2>
+        <p>
+          <strong>Sistema automatizado:</strong> Responde únicamente con base en el corpus documental cargado (actualizado: <em>Nov 2026</em>). No sustituye resolución administrativa oficial.
+        </p>
+      </section>
+
+      <div class="sidebar-actions">
+        <button type="button" id="resetBtn" class="secondary-btn">🔄 Reiniciar sesión</button>
+        <button type="button" id="exportBtn" class="secondary-btn">📥 Exportar chat</button>
+      </div>
+    </aside>
+
+    <!-- Área principal de conversación -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Listo · Modo: Consulta directa</span>
+        </div>
+        <span class="corpus-tag">Corpus: 13 documentos normativos</span>
+      </header>
+
+      <section class="chat-messages" id="chatMessages" aria-live="polite">
+        <!-- Mensaje de bienvenida inicial -->
+        <div class="welcome-card" id="welcomeCard">
+          <h2>Bienvenido a EduGuía Estudiantil</h2>
+          <p>
+            Puedo ayudarte a resolver dudas sobre <strong>reglamentos académicos, calificaciones, trámites de matrícula, becas e integridad académica</strong> citando exactamente la norma correspondiente.
+          </p>
+          <p class="scope-note">
+            <em>Fuera de alcance:</em> temas ajenos a la vida educativa o trámites no contemplados en los documentos oficiales.
+          </p>
+          <div class="examples-block">
+            <span class="examples-label">Prueba con una pregunta de ejemplo:</span>
+            <div class="chips-row" id="exampleChips">
+              <button type="button" class="chip-btn">¿Cuál es el plazo para pedir recalificación de un examen?</button>
+              <button type="button" class="chip-btn">¿Qué consecuencias tiene el plagio o uso no declarado de IA?</button>
+              <button type="button" class="chip-btn">Analiza este caso: falté a un examen final por emergencia médica sin avisar el mismo día.</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra de entrada -->
+      <form class="chat-input-area" id="chatForm" novalidate>
+        <label for="userInput" class="sr-only">Escribe tu consulta educativa</label>
+        <textarea
+          id="userInput"
+          rows="2"
+          maxlength="1200"
+          placeholder="Escribe tu duda sobre reglamentos, trámites o casos estudiantiles..."
+        ></textarea>
+        <button type="submit" id="sendBtn" class="primary-btn">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Modal simple para vista previa de fuente citada -->
+  <dialog id="sourceModal" class="source-modal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Fuente documental</h3>
+      <p id="modalSection" class="modal-sub"></p>
+      <blockquote id="modalExcerpt"></blockquote>
+      <button type="button" id="closeModalBtn" class="primary-btn">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
